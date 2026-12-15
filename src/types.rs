@@ -840,8 +840,19 @@ impl MarketData {
     /// [`subscribe_by_underlying`](crate::RithmicTickerPlantHandle::subscribe_by_underlying).
     pub const ADJUSTED_CLOSE: Self = Self(UpdateBits::AdjustedClose as u32);
 
-    pub(crate) fn bits(self) -> u32 {
+    /// Raw bitmask sent on the wire.
+    pub fn bits(self) -> u32 {
         self.0
+    }
+
+    /// Build a feed mask from raw bits, for bindings and callers that store
+    /// the mask themselves.
+    pub fn from_bits(bits: u32) -> Self {
+        Self(bits)
+    }
+
+    pub(crate) fn without(self, other: Self) -> Self {
+        Self(self.0 & !other.0)
     }
 }
 

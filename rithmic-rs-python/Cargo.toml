@@ -1,0 +1,16 @@
+[package]
+name = "rithmic-rs-python"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "PyO3 bindings for rithmic-rs (Rithmic R | Protocol API)"
+license = "MIT OR Apache-2.0"
+
+[lib]
+name = "rithmic_rs_python"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+rithmic-rs = { path = ".." }
+pyo3 = { version = "0.23.4", features = ["extension-module"] }
+tokio = { version = "1.50.0", features = ["rt-multi-thread", "sync", "time"] }
